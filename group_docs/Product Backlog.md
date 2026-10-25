@@ -1,6 +1,21 @@
 **Scope:** Use Case 1 - Producer Product Listing and Inventory Management  
 **Prioritisation:** MoSCoW (Must, Should, Could)
 
+## Candidate major functionalities
+
+The backlog is grouped around these main marketplace functionalities:
+
+- **Product Listing and Validation:** producers enter product information,
+  receive validation feedback, verify organic certification, and publish
+  valid products.
+- **Inventory and Availability Management:** producers update stock and
+  seasonal dates while the system controls whether products are available to
+  customers.
+
+Supporting functionalities include customer-facing product availability,
+failure handling for validation and certification services, and recording
+important changes for traceability.
+
 | ID    | User story                                                                                                                                                                 | Priority | Acceptance criteria                                                                                                    | Status |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- | ------ |
 | PB-01 | As a registered producer, I want to enter a new product name, description, category, price, quantity, availability period, and farm origin so that I can create a listing. | Must     | All required fields are available and the product details can be submitted.                                            | To do  |

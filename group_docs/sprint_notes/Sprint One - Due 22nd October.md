@@ -22,20 +22,20 @@ Please ensure that you **read the assessment brief carefully**, particularly the
 
 ## TO DO LIST
 week 0
-• review and analyse the case study  
-• select an appropriate project management approach/platform 
-• identify initial roles and responsibilities - FINISH SKILLS INVENTORY!!
-• establish an initial product backlog 
-• identify candidate major functionalities 
+• identify initial roles and responsibilities
 
 week 1
 • a strategic BPMN model representing the enterprise
 • analysis of major business processes and organisational responsibilities
 • identification and scoping of the two candidate major functionalities
-• an initial product backlog and sprint plan
+•  sprint plan
 • effective use of the GitHub/GitLab repository
 • clear evidence of group activity and contribution
 
 ## FINISHED
+- review and analyse the case study  
 - begin stakeholder analysis 
 - FINISH SKILLS INVENTORY!!
+- establish an initial product backlog 
+- identify candidate major functionalities 
+- select an appropriate project management approach/platform: trello

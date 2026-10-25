@@ -28,3 +28,14 @@
 - Nathan - Low Confidence
 - Fahed - Medoum Confidence
 - Jake - Low Confidence 
+
+## Initial roles and responsibilities
+
+These are initial working roles for the project and can be reviewed as the
+group's workload and skills develop.
+
+... TODO!!
+
+All members are responsible for attending stand-ups, reviewing group work,
+contributing to decisions, and testing or checking deliverables before
+submission.

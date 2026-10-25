@@ -53,34 +53,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "group_docs/Product Backlog.md",
+                "file": "group_docs/sprint_notes/Sprint One - Due 22nd October.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Product Backlog"
+              "title": "Sprint One - Due 22nd October"
             }
           }
         ],
         "currentTab": 3
-      },
-      {
-        "id": "67dde35f5fc83d7b",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "4e6ba0b4509798b0",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "spec/Task-1-Use-Cases.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "Task-1-Use-Cases"
-            }
-          }
-        ]
       }
     ],
     "direction": "vertical"
@@ -249,16 +231,18 @@
   },
   "active": "dd3fa7bae3113494",
   "lastOpenFiles": [
+    "group_docs/Major Functionalitys.md",
+    "group_docs/sprint_notes/Sprint Zero - Due 15th September.md",
+    "group_docs/Camunda learning prompts.md",
+    "group_docs/Stakeholder Analysis.md",
+    "group_docs/Task.md",
     "group_docs/sprint_notes/Sprint One - Due 22nd October.md",
     "group_docs/Product Backlog.md",
-    "group_docs/sprint_notes/Sprint Zero - Due 15th September.md",
-    "group_docs/Task.md",
-    "group_docs/Stakeholder Analysis.md",
     "group_docs/Skills Inventory.md",
-    "group_docs/Camunda learning prompts.md",
+    "spec/Case Study - v2.pdf",
+    "spec/Case-Study-v2.pdf",
     "Proj.md",
     "spec/UFCFTR-30-3-First Sit-Task 1.pdf",
-    "spec/Case Study - v2.pdf",
     "spec/Task-1-Use-Cases.pdf",
     "group_docs/sprint_notes"
   ]
