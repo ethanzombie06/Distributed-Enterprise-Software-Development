@@ -1,0 +1,285 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "19abde7"
+  },
+  "schemaVersion": 19,
+  "id": "Form_122ekr0",
+  "components": [
+    {
+      "label": "Product Name:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1t15f8k",
+        "columns": null
+      },
+      "id": "Field_1i4m4lx",
+      "key": "productName",
+      "validate": {
+        "required": true,
+        "maxLength": "100"
+      }
+    },
+    {
+      "label": "Description:",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1xjenex",
+        "columns": null
+      },
+      "id": "Field_1erq332",
+      "key": "description",
+      "validate": {
+        "required": true,
+        "maxLength": "500"
+      }
+    },
+    {
+      "label": "Category:",
+      "values": [
+        {
+          "label": "Fruit",
+          "value": "fruit"
+        },
+        {
+          "label": "Vegetables",
+          "value": "vegetables"
+        },
+        {
+          "label": "Meat",
+          "value": "meat"
+        },
+        {
+          "label": "Dairy",
+          "value": "dairy"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1u8yura",
+        "columns": null
+      },
+      "id": "Field_1s82cr8",
+      "key": "category",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Price:",
+      "type": "number",
+      "layout": {
+        "row": "Row_1jtqi7h",
+        "columns": null
+      },
+      "id": "Field_0bqa0pw",
+      "key": "price",
+      "appearance": {
+        "prefixAdorner": "£ "
+      },
+      "decimalDigits": 2,
+      "validate": {
+        "required": true,
+        "min": "0"
+      },
+      "increment": "1",
+      "properties": { }
+    },
+    {
+      "label": "Avaliable Quantity:",
+      "type": "number",
+      "layout": {
+        "row": "Row_1bz6tym",
+        "columns": null
+      },
+      "id": "Field_19fjl7t",
+      "key": "quantity",
+      "decimalDigits": 0,
+      "increment": "1",
+      "validate": {
+        "min": "0",
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Seasonal Avaliability From:",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_067axzd",
+        "columns": null
+      },
+      "id": "Field_0kusldj",
+      "key": "avaliableFrom",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Seasonal Avaliability To:",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_16eldjv",
+        "columns": null
+      },
+      "id": "Field_1bsmrex",
+      "key": "avaliableTo",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Farm Origin:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_04mdfb0",
+        "columns": null
+      },
+      "id": "Field_1nnf7av",
+      "key": "farmOrigin",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Harvest Date:",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_13gt8t8",
+        "columns": null
+      },
+      "id": "Field_0ucgblj",
+      "key": "harvestDate",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Allergens",
+      "values": [
+        {
+          "label": "Milk",
+          "value": "milk"
+        },
+        {
+          "label": "Eggs",
+          "value": "eggs"
+        },
+        {
+          "label": "Nuts",
+          "value": "nuts"
+        },
+        {
+          "label": "Gluten",
+          "value": "gluten"
+        },
+        {
+          "label": "Soy",
+          "value": "soy"
+        },
+        {
+          "label": "None of the Above",
+          "value": "none"
+        },
+        {
+          "label": "Other",
+          "value": "other"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_1psyyul",
+        "columns": null
+      },
+      "id": "Field_0b7cqc8",
+      "key": "allergens",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Other Allergen:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0qp8l03",
+        "columns": null
+      },
+      "id": "Field_09mb27j",
+      "key": "otherAllergen",
+      "conditional": {
+        "hide": "==not(list contains(allergens, \"other\"))"
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Organic Certified?",
+      "values": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_054s3qh",
+        "columns": null
+      },
+      "id": "Field_0f9zbw6",
+      "key": "isOrganic",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Certificate Number:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0e437nj",
+        "columns": null
+      },
+      "id": "Field_1xadas5",
+      "key": "certNumber",
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "==isOrganic != \"yes\""
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Best-Before Date:",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_03y1znf",
+        "columns": null
+      },
+      "id": "Field_1p9r1y2",
+      "key": "bestBefore",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Submit Listing",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0hsarj0",
+        "columns": null
+      },
+      "id": "Field_04zs4vy"
+    }
+  ],
+  "type": "default"
+}

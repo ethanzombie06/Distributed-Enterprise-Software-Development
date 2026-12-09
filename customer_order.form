@@ -1,0 +1,136 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "6a0669f"
+  },
+  "schemaVersion": 19,
+  "id": "Form_08uaocy",
+  "components": [
+    {
+      "label": "Product",
+      "values": [
+        {
+          "label": "Value",
+          "value": "value"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1q5ef7h",
+        "columns": null
+      },
+      "id": "Field_1454nno",
+      "key": "select_2dv9rd",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Quantity:",
+      "type": "number",
+      "layout": {
+        "row": "Row_0tfem72",
+        "columns": null
+      },
+      "id": "Field_1tt7yuj",
+      "key": "orderQuantity",
+      "validate": {
+        "required": true,
+        "min": "1"
+      },
+      "decimalDigits": 0,
+      "increment": "1",
+      "defaultValue": 1
+    },
+    {
+      "label": "Delivery Address:",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1qhz3ny",
+        "columns": null
+      },
+      "id": "Field_0y5eitv",
+      "key": "deliveryAddress",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Additional Notes (Optional):",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1gquazw",
+        "columns": null
+      },
+      "id": "Field_1hkoios",
+      "key": "addNotes"
+    },
+    {
+      "label": "Cardholder Name:",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1pad9eh",
+        "columns": null
+      },
+      "id": "Field_0ktqsq7",
+      "key": "cardName",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Card Number:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1pad9eh",
+        "columns": null
+      },
+      "id": "Field_0g91s2d",
+      "key": "cardNumber",
+      "validate": {
+        "required": true,
+        "pattern": "^\\d{16}$"
+      }
+    },
+    {
+      "label": "Expiry Date:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1xx7m4h",
+        "columns": null
+      },
+      "id": "Field_1wgzkan",
+      "key": "cardExpiry",
+      "validate": {
+        "pattern": "^(0[1-9]|1[0-2])/\\d{2}$"
+      }
+    },
+    {
+      "label": "CVV:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1xx7m4h",
+        "columns": null
+      },
+      "id": "Field_0eqk1cn",
+      "key": "cardCvv",
+      "validate": {
+        "required": true,
+        "pattern": "^\\d{3,4}$"
+      }
+    },
+    {
+      "label": "Place Order",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_09k8qk9",
+        "columns": null
+      },
+      "id": "Field_0kcyxih"
+    }
+  ],
+  "type": "default"
+}

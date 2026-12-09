@@ -1,0 +1,66 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "4c2418b"
+  },
+  "schemaVersion": 19,
+  "id": "Form_1g8xbr8",
+  "components": [
+    {
+      "label": "Select Product:",
+      "values": [
+        {
+          "label": "Value",
+          "value": "value"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0e49m57",
+        "columns": null
+      },
+      "id": "Field_07zuh9t",
+      "key": "selectProduct",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Add Stock:",
+      "type": "number",
+      "layout": {
+        "row": "Row_0e49m57",
+        "columns": null
+      },
+      "id": "Field_04fmgx0",
+      "key": "addStock",
+      "validate": {
+        "required": true,
+        "min": "0"
+      }
+    },
+    {
+      "label": "Discontinue",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1ht2gch",
+        "columns": null
+      },
+      "id": "Field_0ekk5j8",
+      "key": "discountinue"
+    },
+    {
+      "label": "Submit",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_040yne3",
+        "columns": null
+      },
+      "id": "Field_0brgzzn"
+    }
+  ],
+  "type": "default"
+}
