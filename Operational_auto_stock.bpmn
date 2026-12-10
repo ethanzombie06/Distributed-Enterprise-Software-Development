@@ -3,7 +3,7 @@
   <bpmn:collaboration id="Collaboration_0bart81">
     <bpmn:participant id="Participant_0azzfxt" name="Marketplace System" processRef="Process_15cxfb9" />
     <bpmn:participant id="Participant_15hbkpi" name="external Payment system" processRef="Process_0182s11" />
-    <bpmn:messageFlow id="Flow_0y1z6o6" sourceRef="Activity_1xc0cpn" targetRef="Event_12nxp00" />
+    <bpmn:messageFlow id="Flow_1qjlu8l" sourceRef="Activity_1xc0cpn" targetRef="Event_1yoe0ry" />
     <bpmn:messageFlow id="Flow_1sa7rtd" sourceRef="Activity_1upavsg" targetRef="Event_0ifhm0d" />
   </bpmn:collaboration>
   <bpmn:process id="Process_15cxfb9" name="New BPMN diagram" isExecutable="true">
@@ -27,10 +27,10 @@
     </bpmn:laneSet>
     <bpmn:sequenceFlow id="Flow_1iu1m0j" sourceRef="Activity_1haj65n" targetRef="Activity_0qndz8y" />
     <bpmn:sequenceFlow id="Flow_1qievak" name="False" sourceRef="Gateway_1ghvl3c" targetRef="Activity_1haj65n">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=true</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=remaing-stock = 0</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0u7qbl4" name="false" sourceRef="Gateway_0rwnp95" targetRef="Activity_03bxufb">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=false</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentApproved = true</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_17c1lww" sourceRef="Activity_03bxufb" targetRef="Event_0rrtb5t" />
     <bpmn:exclusiveGateway id="Gateway_0rwnp95" name="Did validation pass">
@@ -81,6 +81,9 @@
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="Form_08uaocy" />
+        <zeebe:properties>
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{  &#34;productId&#34;: &#34;Fruit001&#34;,  &#34;orderQuantity&#34;: 2,  &#34;deliveryAddress&#34;: &#34;123 High Street, Bristol&#34;,  &#34;addNotes&#34;: &#34;Leave with reception&#34;,  &#34;cardName&#34;: &#34;John Smith&#34;,  &#34;cardNumber&#34;: &#34;4111111111111111&#34;,  &#34;cardExpiry&#34;: &#34;12/28&#34;,  &#34;cardCVV&#34;: &#34;123&#34;,  &#34;customerEmail&#34;: &#34;john@example.com&#34;}" />
+        </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ljv4gz</bpmn:incoming>
       <bpmn:outgoing>Flow_1bazbfh</bpmn:outgoing>
@@ -92,7 +95,7 @@
     <bpmn:sequenceFlow id="Flow_1bazbfh" sourceRef="Activity_1ownop1" targetRef="Activity_1xc0cpn" />
     <bpmn:intermediateCatchEvent id="Event_0ifhm0d" name="Results recieved">
       <bpmn:outgoing>Flow_0rqfhq3</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_1phv4wm" />
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1phv4wm" messageRef="Message_32e63fm" />
     </bpmn:intermediateCatchEvent>
     <bpmn:sequenceFlow id="Flow_0rqfhq3" sourceRef="Event_0ifhm0d" targetRef="Gateway_0rwnp95" />
     <bpmn:sendTask id="Activity_0qndz8y" name="Notify producer that the product is unavailable">
@@ -114,10 +117,14 @@
       <bpmn:outgoing>Flow_1qievak</bpmn:outgoing>
       <bpmn:outgoing>Flow_14x190j</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:sequenceFlow id="Flow_10qc1m0" sourceRef="Gateway_0rwnp95" targetRef="Activity_1fcexws" />
+    <bpmn:sequenceFlow id="Flow_10qc1m0" sourceRef="Gateway_0rwnp95" targetRef="Activity_1fcexws">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentApproved = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1g2dqrk" sourceRef="Activity_1fcexws" targetRef="Gateway_1ghvl3c" />
     <bpmn:sequenceFlow id="Flow_0i18ohr" sourceRef="Activity_0qndz8y" targetRef="Activity_13kz7k2" />
-    <bpmn:sequenceFlow id="Flow_14x190j" name="True" sourceRef="Gateway_1ghvl3c" targetRef="Activity_1u4ija8" />
+    <bpmn:sequenceFlow id="Flow_14x190j" name="True" sourceRef="Gateway_1ghvl3c" targetRef="Activity_1u4ija8">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=remaining-stock &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:serviceTask id="Activity_1fcexws" name="decrease product stock by order amount">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="Decrease-stock" />
@@ -128,7 +135,7 @@
   </bpmn:process>
   <bpmn:message id="Message_32e63fm" name="payment validation">
     <bpmn:extensionElements>
-      <zeebe:subscription correlationKey="=PaymentVerified" />
+      <zeebe:subscription correlationKey="=productID" />
     </bpmn:extensionElements>
   </bpmn:message>
   <bpmn:message id="Message_0hqla13" name="Message_0hqla13" />
@@ -137,23 +144,24 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="verify-payment" />
       </bpmn:extensionElements>
-      <bpmn:incoming>Flow_04tkzv3</bpmn:incoming>
+      <bpmn:incoming>Flow_1oq0tb5</bpmn:incoming>
       <bpmn:outgoing>Flow_06gwj6s</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Event_1yoe0ry" name="Payment details recived">
+      <bpmn:outgoing>Flow_1oq0tb5</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0d1uist" messageRef="Message_32e63fm" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_1oq0tb5" sourceRef="Event_1yoe0ry" targetRef="Activity_1unqak6" />
     <bpmn:sendTask id="Activity_1upavsg" name="send result">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition retries="3" />
+        <zeebe:taskDefinition type="send-payment-result" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_06gwj6s</bpmn:incoming>
     </bpmn:sendTask>
-    <bpmn:startEvent id="Event_12nxp00" name="Payment details recived">
-      <bpmn:outgoing>Flow_04tkzv3</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_0gidhwo" />
-    </bpmn:startEvent>
-    <bpmn:sequenceFlow id="Flow_04tkzv3" sourceRef="Event_12nxp00" targetRef="Activity_1unqak6" />
     <bpmn:sequenceFlow id="Flow_06gwj6s" sourceRef="Activity_1unqak6" targetRef="Activity_1upavsg" />
   </bpmn:process>
   <bpmn:message id="Message_10rep7o" name="Order" />
+  <bpmn:message id="Message_0prrc87" name="Message_0prrc87" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0bart81">
       <bpmndi:BPMNShape id="Participant_0azzfxt_di" bpmnElement="Participant_0azzfxt" isHorizontal="true">
@@ -311,31 +319,31 @@
         <dc:Bounds x="360" y="-100" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_12nxp00_di" bpmnElement="Event_12nxp00">
-        <dc:Bounds x="172" y="-78" width="36" height="36" />
+      <bpmndi:BPMNShape id="Event_1yoe0ry_di" bpmnElement="Event_1yoe0ry">
+        <dc:Bounds x="132" y="-78" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="150" y="-115.5" width="79" height="27" />
+          <dc:Bounds x="111" y="-108" width="79" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_04tkzv3_di" bpmnElement="Flow_04tkzv3">
-        <di:waypoint x="208" y="-60" />
-        <di:waypoint x="230" y="-60" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_06gwj6s_di" bpmnElement="Flow_06gwj6s">
         <di:waypoint x="330" y="-60" />
         <di:waypoint x="360" y="-60" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0y1z6o6_di" bpmnElement="Flow_0y1z6o6">
-        <di:waypoint x="290" y="180" />
-        <di:waypoint x="290" y="110" />
-        <di:waypoint x="190" y="110" />
-        <di:waypoint x="190" y="-42" />
+      <bpmndi:BPMNEdge id="Flow_1oq0tb5_di" bpmnElement="Flow_1oq0tb5">
+        <di:waypoint x="168" y="-60" />
+        <di:waypoint x="230" y="-60" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1sa7rtd_di" bpmnElement="Flow_1sa7rtd">
         <di:waypoint x="410" y="-20" />
         <di:waypoint x="410" y="90" />
         <di:waypoint x="430" y="90" />
         <di:waypoint x="430" y="202" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qjlu8l_di" bpmnElement="Flow_1qjlu8l">
+        <di:waypoint x="290" y="180" />
+        <di:waypoint x="290" y="160" />
+        <di:waypoint x="150" y="160" />
+        <di:waypoint x="150" y="-42" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

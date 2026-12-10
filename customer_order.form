@@ -22,7 +22,7 @@
         "columns": null
       },
       "id": "Field_1454nno",
-      "key": "select_2dv9rd",
+      "key": "productID",
       "validate": {
         "required": true
       }
@@ -129,7 +129,7 @@
         "columns": null
       },
       "id": "Field_1h292rf",
-      "key": "textfield_f83f28",
+      "key": "customerEmail",
       "validate": {
         "required": true
       }
