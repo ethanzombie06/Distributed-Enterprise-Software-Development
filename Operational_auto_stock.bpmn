@@ -40,7 +40,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:sendTask id="Activity_13kz7k2" name="Send producer sale receipt">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="Send recipt" />
+        <zeebe:taskDefinition type="send-producer-receipt" />
         <zeebe:ioMapping>
           <zeebe:output source="=1" target="SaleReceipt" />
         </zeebe:ioMapping>
@@ -50,7 +50,7 @@
     </bpmn:sendTask>
     <bpmn:sendTask id="Activity_1u4ija8" name="Send customer purchase receipt">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="send customer recipt" />
+        <zeebe:taskDefinition type="send-customer-recipt" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1k16v4u</bpmn:incoming>
       <bpmn:incoming>Flow_14x190j</bpmn:incoming>
@@ -58,7 +58,7 @@
     </bpmn:sendTask>
     <bpmn:serviceTask id="Activity_03bxufb" name="Send user notification that payment was rejected">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="notification" retries="3" />
+        <zeebe:taskDefinition type="notify-rejected-payment" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0u7qbl4</bpmn:incoming>
       <bpmn:outgoing>Flow_17c1lww</bpmn:outgoing>
@@ -97,19 +97,19 @@
     <bpmn:sequenceFlow id="Flow_0rqfhq3" sourceRef="Event_0ifhm0d" targetRef="Gateway_0rwnp95" />
     <bpmn:sendTask id="Activity_0qndz8y" name="Notify producer that the product is unavailable">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="Notify" />
+        <zeebe:taskDefinition type="notify-producer" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1iu1m0j</bpmn:incoming>
       <bpmn:outgoing>Flow_0i18ohr</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:serviceTask id="Activity_1haj65n" name="update product status to unavailable">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="update" />
+        <zeebe:taskDefinition type="update-product-status" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1qievak</bpmn:incoming>
       <bpmn:outgoing>Flow_1iu1m0j</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="Gateway_1ghvl3c" name="remaining_stock &#62; 0">
+    <bpmn:exclusiveGateway id="Gateway_1ghvl3c" name="remaining_stock = 0?">
       <bpmn:incoming>Flow_1g2dqrk</bpmn:incoming>
       <bpmn:outgoing>Flow_1qievak</bpmn:outgoing>
       <bpmn:outgoing>Flow_14x190j</bpmn:outgoing>
@@ -120,7 +120,7 @@
     <bpmn:sequenceFlow id="Flow_14x190j" name="True" sourceRef="Gateway_1ghvl3c" targetRef="Activity_1u4ija8" />
     <bpmn:serviceTask id="Activity_1fcexws" name="decrease product stock by order amount">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="Descrease stock ammount" />
+        <zeebe:taskDefinition type="Decrease-stock" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_10qc1m0</bpmn:incoming>
       <bpmn:outgoing>Flow_1g2dqrk</bpmn:outgoing>
