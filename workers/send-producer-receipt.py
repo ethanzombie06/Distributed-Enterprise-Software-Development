@@ -1,16 +1,18 @@
-from pyzeebe import ZeebeWorker
+import asyncio
 
-worker = ZeebeWorker()
+from pyzeebe import ZeebeWorker, create_insecure_channel
 
+async def main():
+    worker = ZeebeWorker(create_insecure_channel("localhost:26500"))
 
-@worker.task(task_type="send-producer-receipt")
-def send_producer_receipt():
-    print(
-        f"Producer receipt sent"
-    )
+    @worker.task(task_type="send-producer-receipt")
+    def send_producer_receipt():
+        print("Producer receipt sent")
 
-    return {
-        "producerReceiptSent": True
-    }
+        return {
+            "producerReceiptSent": True
+        }
 
-worker.work()
+    await worker.work()
+
+asyncio.run(main())

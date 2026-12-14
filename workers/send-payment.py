@@ -1,11 +1,16 @@
-from pyzeebe import ZeebeWorker
+import asyncio
 
-worker = ZeebeWorker()
+from pyzeebe import ZeebeWorker, create_insecure_channel
 
-@worker.task(task_type="send-payment")
-def send_payment(productId, orderQuantity):
-    return {
-        "paymentApproved": True
-    }
+async def main():
+    worker = ZeebeWorker(create_insecure_channel("localhost:26500"))
 
-worker.work()
+    @worker.task(task_type="send-payment")
+    def send_payment(productID, orderQuantity):
+        return {
+            "paymentApproved": True
+        }
+
+    await worker.work()
+
+asyncio.run(main())

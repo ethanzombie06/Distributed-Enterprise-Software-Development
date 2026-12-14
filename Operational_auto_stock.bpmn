@@ -27,10 +27,10 @@
     </bpmn:laneSet>
     <bpmn:sequenceFlow id="Flow_1iu1m0j" sourceRef="Activity_1haj65n" targetRef="Activity_0qndz8y" />
     <bpmn:sequenceFlow id="Flow_1qievak" name="False" sourceRef="Gateway_1ghvl3c" targetRef="Activity_1haj65n">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=remaing-stock = 0</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=remainingStock = 0</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0u7qbl4" name="false" sourceRef="Gateway_0rwnp95" targetRef="Activity_03bxufb">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentApproved = true</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentApproved = false</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_17c1lww" sourceRef="Activity_03bxufb" targetRef="Event_0rrtb5t" />
     <bpmn:exclusiveGateway id="Gateway_0rwnp95" name="Did validation pass">
@@ -50,7 +50,7 @@
     </bpmn:sendTask>
     <bpmn:sendTask id="Activity_1u4ija8" name="Send customer purchase receipt">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="send-customer-recipt" />
+        <zeebe:taskDefinition type="send-customer-receipt" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1k16v4u</bpmn:incoming>
       <bpmn:incoming>Flow_14x190j</bpmn:incoming>
@@ -58,7 +58,7 @@
     </bpmn:sendTask>
     <bpmn:serviceTask id="Activity_03bxufb" name="Send user notification that payment was rejected">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="notify-rejected-payment" retries="3" />
+        <zeebe:taskDefinition type="notify-payment-rejected" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0u7qbl4</bpmn:incoming>
       <bpmn:outgoing>Flow_17c1lww</bpmn:outgoing>
@@ -71,18 +71,18 @@
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1k16v4u" sourceRef="Activity_13kz7k2" targetRef="Activity_1u4ija8" />
     <bpmn:sequenceFlow id="Flow_1ep04x0" sourceRef="Activity_1u4ija8" targetRef="Event_1td80b6" />
-    <bpmn:sendTask id="Activity_1xc0cpn" name="send payment details to be authenticated">
+    <bpmn:serviceTask id="Activity_1xc0cpn" name="send payment details to be authenticated">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="send-payment" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1bazbfh</bpmn:incoming>
-    </bpmn:sendTask>
+    </bpmn:serviceTask>
     <bpmn:userTask id="Activity_1ownop1" name="the customer purchases a listed product">
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="Form_08uaocy" />
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{  &#34;productId&#34;: &#34;Fruit001&#34;,  &#34;orderQuantity&#34;: 2,  &#34;deliveryAddress&#34;: &#34;123 High Street, Bristol&#34;,  &#34;addNotes&#34;: &#34;Leave with reception&#34;,  &#34;cardName&#34;: &#34;John Smith&#34;,  &#34;cardNumber&#34;: &#34;4111111111111111&#34;,  &#34;cardExpiry&#34;: &#34;12/28&#34;,  &#34;cardCVV&#34;: &#34;123&#34;,  &#34;customerEmail&#34;: &#34;john@example.com&#34;}" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{  &#34;productID&#34;: &#34;Fruit001&#34;,  &#34;orderQuantity&#34;: 2,  &#34;deliveryAddress&#34;: &#34;123 High Street, Bristol&#34;,  &#34;addNotes&#34;: &#34;Leave with reception&#34;,  &#34;cardName&#34;: &#34;John Smith&#34;,  &#34;cardNumber&#34;: &#34;4111111111111111&#34;,  &#34;cardExpiry&#34;: &#34;12/28&#34;,  &#34;cardCVV&#34;: &#34;123&#34;,  &#34;customerEmail&#34;: &#34;john@example.com&#34;}" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ljv4gz</bpmn:incoming>
@@ -94,10 +94,9 @@
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1bazbfh" sourceRef="Activity_1ownop1" targetRef="Activity_1xc0cpn" />
     <bpmn:intermediateCatchEvent id="Event_0ifhm0d" name="Results recieved">
-      <bpmn:outgoing>Flow_0rqfhq3</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_1phv4wm" messageRef="Message_32e63fm" />
     </bpmn:intermediateCatchEvent>
-    <bpmn:sequenceFlow id="Flow_0rqfhq3" sourceRef="Event_0ifhm0d" targetRef="Gateway_0rwnp95" />
+    <bpmn:sequenceFlow id="Flow_0rqfhq3" sourceRef="Activity_1xc0cpn" targetRef="Gateway_0rwnp95" />
     <bpmn:sendTask id="Activity_0qndz8y" name="Notify producer that the product is unavailable">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="notify-producer" />
@@ -123,7 +122,7 @@
     <bpmn:sequenceFlow id="Flow_1g2dqrk" sourceRef="Activity_1fcexws" targetRef="Gateway_1ghvl3c" />
     <bpmn:sequenceFlow id="Flow_0i18ohr" sourceRef="Activity_0qndz8y" targetRef="Activity_13kz7k2" />
     <bpmn:sequenceFlow id="Flow_14x190j" name="True" sourceRef="Gateway_1ghvl3c" targetRef="Activity_1u4ija8">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=remaining-stock &gt; 0</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=remainingStock &gt; 0</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:serviceTask id="Activity_1fcexws" name="decrease product stock by order amount">
       <bpmn:extensionElements>

@@ -1,16 +1,18 @@
-from pyzeebe import ZeebeWorker
+import asyncio
 
-worker = ZeebeWorker()
+from pyzeebe import ZeebeWorker, create_insecure_channel
 
+async def main():
+    worker = ZeebeWorker(create_insecure_channel("localhost:26500"))
 
-@worker.task(task_type="notify-producer")
-def notify_producer():
-    print(
-        f"Producer notified that stock is exhausted"
-    )
+    @worker.task(task_type="notify-producer")
+    def notify_producer():
+        print("Producer notified that stock is exhausted")
 
-    return {
-        "producerNotified": True
-    }
+        return {
+            "producerNotified": True
+        }
 
-worker.work()
+    await worker.work()
+
+asyncio.run(main())

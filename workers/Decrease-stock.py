@@ -1,16 +1,19 @@
-from pyzeebe import ZeebeWorker
+import asyncio
 
-worker = ZeebeWorker()
+from pyzeebe import ZeebeWorker, create_insecure_channel
 
-@worker.task(task_type="Decrease-stock")
+async def main():
+    worker = ZeebeWorker(create_insecure_channel("localhost:26500"))
 
-def decrease_stock(orderQuantity):
+    @worker.task(task_type="Decrease-stock")
+    def decrease_stock(orderQuantity):
+        current_stock = 10
+        remaining_stock = current_stock - orderQuantity
 
-    current_stock = 10
-    remaining_stock = current_stock - orderQuantity
+        return {
+            "remainingStock": remaining_stock
+        }
 
-    return {
-        "remaining-stock": remaining_stock
-    }
+    await worker.work()
 
-worker.work()
+asyncio.run(main())
